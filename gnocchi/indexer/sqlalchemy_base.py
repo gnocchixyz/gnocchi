@@ -19,7 +19,7 @@ import datetime
 from oslo_db.sqlalchemy import models
 import sqlalchemy
 from sqlalchemy.ext import declarative
-from sqlalchemy.orm import declarative_base
+from sqlalchemy import orm
 
 import sqlalchemy_utils
 
@@ -29,7 +29,10 @@ from gnocchi.indexer import sqlalchemy_types as types
 from gnocchi import resource_type
 from gnocchi import utils
 
-Base = declarative_base()
+
+class Base(orm.DeclarativeBase):
+    pass
+
 
 COMMON_TABLES_ARGS = {'mysql_charset': "utf8",
                       'mysql_engine': "InnoDB"}
