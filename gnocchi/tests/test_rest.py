@@ -147,21 +147,18 @@ class RestTest(tests_base.TestCase, testscenarios.TestWithScenarios):
             self.auth_token_fixture = self.useFixture(
                 ksm_fixture.AuthTokenFixture())
             self.auth_token_fixture.add_token_data(
-                is_v2=True,
                 token_id=TestingApp.VALID_TOKEN_ADMIN,
                 user_id=TestingApp.USER_ID_ADMIN,
                 user_name='adminusername',
                 project_id=TestingApp.PROJECT_ID_ADMIN,
                 role_list=['admin'])
             self.auth_token_fixture.add_token_data(
-                is_v2=True,
                 token_id=TestingApp.VALID_TOKEN,
                 user_id=TestingApp.USER_ID,
                 user_name='myusername',
                 project_id=TestingApp.PROJECT_ID,
                 role_list=["member"])
             self.auth_token_fixture.add_token_data(
-                is_v2=True,
                 token_id=TestingApp.VALID_TOKEN_2,
                 user_id=TestingApp.USER_ID_2,
                 user_name='myusername2',
