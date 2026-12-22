@@ -1,0 +1,7 @@
+---
+fixes:
+  - |
+    The API now logs to ``gnocchi-api.log`` in ``log_dir`` when it is loaded
+    through the ``gnocchi.wsgi.api`` or ``gnocchi.rest.wsgi`` module and
+    ``log_file`` is not set. It used to create a file named
+    ``<frozen importlib._bootstrap>.log``.

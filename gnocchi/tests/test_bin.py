@@ -15,6 +15,9 @@
 # under the License.
 import os
 import subprocess
+import sys
+
+import fixtures
 
 from gnocchi.tests import base
 
@@ -24,3 +27,15 @@ class BinTestCase(base.BaseTestCase):
         with open(os.devnull, 'w') as f:
             subp = subprocess.Popen(['gnocchi-config-generator'], stdout=f)
         self.assertEqual(0, subp.wait())
+
+    def test_api_log_file_name_when_loaded_as_module(self):
+        conf_file = os.path.join(self.useFixture(fixtures.TempDir()).path,
+                                 "gnocchi.conf")
+        with open(conf_file, "w") as f:
+            f.write("[indexer]\nurl = postgresql://localhost/gnocchi\n")
+        log_dir = self.useFixture(fixtures.TempDir()).path
+        subprocess.check_call([
+            sys.executable, "-c",
+            "from gnocchi.cli import api; api.prepare_service()",
+            "--config-file", conf_file, "--log-dir", log_dir])
+        self.assertEqual(["gnocchi-api.log"], os.listdir(log_dir))
