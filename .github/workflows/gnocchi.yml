@@ -119,12 +119,10 @@ jobs:
           - mysql-ceph-upgrade-from-4.6
           - postgresql-file-upgrade-from-4.6
           - mysql-file
-          - mysql-file-sqlalchemy14
           - mysql-swift
           - mysql-s3
           - mysql-ceph
           - postgresql-file
-          - postgresql-file-sqlalchemy14
           - postgresql-swift
           - postgresql-s3
           - postgresql-ceph
@@ -157,10 +155,6 @@ jobs:
           - env: mysql-ceph-upgrade-from-4.6
             python: py314
           - env: postgresql-file-upgrade-from-4.6
-            python: py314
-          - env: mysql-file-sqlalchemy14
-            python: py314
-          - env: postgresql-file-sqlalchemy14
             python: py314
     steps:
       - uses: actions/checkout@v4
