@@ -110,7 +110,6 @@ jobs:
     strategy:
       matrix:
         python:
-          - py310
           - py311
           - py312
           - py313
@@ -130,14 +129,6 @@ jobs:
           - postgresql-ceph
         exclude:
           # FIXME(callumdickinson): Freezes while starting Gnocchi 4.6.
-          - env: postgresql-file-upgrade-from-4.6
-            python: py310
-          - env: mysql-ceph-upgrade-from-4.6
-            python: py310
-          - env: mysql-ceph
-            python: py310
-          - env: postgresql-ceph
-            python: py310
           - env: mysql-ceph-upgrade-from-4.6
             python: py311
           - env: mysql-ceph
