@@ -115,8 +115,8 @@ jobs:
           - py313
           - py314
         env:
-          - mysql-ceph-upgrade-from-4.6
-          - postgresql-file-upgrade-from-4.6
+          - mysql-ceph-upgrade-from-4.7
+          - postgresql-file-upgrade-from-4.7
           - mysql-file
           - mysql-swift
           - mysql-s3
@@ -126,8 +126,7 @@ jobs:
           - postgresql-s3
           - postgresql-ceph
         exclude:
-          # FIXME(callumdickinson): Freezes while starting Gnocchi 4.6.
-          - env: mysql-ceph-upgrade-from-4.6
+          - env: mysql-ceph-upgrade-from-4.7
             python: py311
           - env: mysql-ceph
             python: py311
@@ -137,15 +136,15 @@ jobs:
             python: py313
           - env: postgresql-ceph
             python: py313
-          - env: mysql-ceph-upgrade-from-4.6
+          - env: mysql-ceph-upgrade-from-4.7
             python: py313
           - env: mysql-ceph
             python: py314
           - env: postgresql-ceph
             python: py314
-          - env: mysql-ceph-upgrade-from-4.6
+          - env: mysql-ceph-upgrade-from-4.7
             python: py314
-          - env: postgresql-file-upgrade-from-4.6
+          - env: postgresql-file-upgrade-from-4.7
             python: py314
     steps:
       - uses: actions/checkout@v4
