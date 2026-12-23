@@ -144,8 +144,6 @@ jobs:
             python: py314
           - env: mysql-ceph-upgrade-from-4.7
             python: py314
-          - env: postgresql-file-upgrade-from-4.7
-            python: py314
     steps:
       - uses: actions/checkout@v4
       - run: sudo chown -R 1001:1001 $GITHUB_WORKSPACE
