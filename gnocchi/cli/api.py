@@ -37,7 +37,9 @@ def prepare_service(conf=None):
 
     opts.set_defaults()
 
-    conf = service.prepare_service(conf=conf)
+    # NOTE: When the application is loaded as a module by the WSGI server, the
+    # program name can't be detected from the call stack.
+    conf = service.prepare_service(conf=conf, program_name="gnocchi-api")
     return conf
 
 

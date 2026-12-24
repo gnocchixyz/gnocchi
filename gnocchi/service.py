@@ -32,7 +32,7 @@ LOG = daiquiri.getLogger(__name__)
 def prepare_service(args=None, conf=None,
                     default_config_files=None,
                     log_to_std=False, logging_level=None,
-                    skip_log_opts=False):
+                    skip_log_opts=False, program_name=None):
     if conf is None:
         conf = cfg.ConfigOpts()
     # FIXME(jd) Use the pkg_entry info to register the options of these libs
@@ -57,7 +57,8 @@ def prepare_service(args=None, conf=None,
 
     if not log_to_std and (conf.log_dir or conf.log_file):
         outputs = [daiquiri.output.File(filename=conf.log_file,
-                                        directory=conf.log_dir)]
+                                        directory=conf.log_dir,
+                                        program_name=program_name)]
     else:
         outputs = [daiquiri.output.STDERR]
 
