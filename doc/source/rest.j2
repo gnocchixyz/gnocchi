@@ -778,7 +778,7 @@ to apply to the |metrics|.
 .. note::
 
    `operations` can also be passed as a string, for example:
-   `"operations": "(aggregate mean (metric (metric-id aggregation) (metric-id aggregation))"`
+   `"operations": "(aggregate mean (metric (metric-id aggregation) (metric-id aggregation)))"`
 
 Cross-metric Usage
 ------------------
@@ -890,7 +890,7 @@ Get one or more metrics
 ::
 
    (metric <metric-id> <aggregation>)
-   (metric ((<metric-id> <aggregation>) (<metric-id> <aggregation>) ...))
+   (metric (<metric-id> <aggregation>) (<metric-id> <aggregation>) ...)
 
    metric-id: the id of a metric to retrieve
    aggregation: the aggregation method to retrieve
@@ -916,7 +916,7 @@ Aggregation across metrics
 
 ::
 
-   aggregate <aggregation method> ((<operations>), (<operations>), ...))
+   (aggregate <aggregation method> (<operations>))
 
    aggregation method: the aggregation method to use to compute the aggregate between metrics
                        (mean, median, std, min, max, sum, var, count)
